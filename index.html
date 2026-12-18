@@ -1,0 +1,34 @@
+<!doctype html>
+<html lang="id">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Tes Login - Maheza</title>
+  <style>
+    body { font-family: system-ui, sans-serif; background: #111; color: #eee; display: grid; place-items: center; min-height: 100vh; margin: 0; }
+    .box { width: 92%; max-width: 360px; background: #1c1c1c; padding: 20px; border-radius: 10px; border: 1px solid #333; }
+    input, button { width: 100%; padding: 10px; margin-top: 10px; border-radius: 6px; border: 1px solid #444; box-sizing: border-box; }
+    button { background: #2ea043; color: #fff; border: none; font-weight: 600; cursor: pointer; }
+    .info { margin-top: 12px; font-size: 13px; color: #9ecbff; word-break: break-word; }
+  </style>
+</head>
+<body>
+  <div class="box">
+    <h3>Tes Login (Simulasi)</h3>
+    <form id="f">
+      <input id="u" type="text" placeholder="Username / ID" required />
+      <input id="p" type="password" placeholder="Password (tidak dikirim ke server)" required />
+      <button type="submit">Cek Tampilan</button>
+    </form>
+    <div class="info" id="out"></div>
+  </div>
+  <script>
+    document.getElementById('f').addEventListener('submit', (e) => {
+      e.preventDefault();
+      const u = document.getElementById('u').value.trim();
+      document.getElementById('out').textContent =
+        'Tes lokal saja: user "' + u + '" | Perangkat: ' + navigator.userAgent;
+    });
+  </script>
+</body>
+</html>
